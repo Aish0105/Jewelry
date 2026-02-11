@@ -1,0 +1,483 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+:root{
+  --gold:#d4af37;
+  --light-gold:#f6edd6;   /* NEW */
+  --black:#0f0f0f;
+  --white:#ffffff;
+  --light:#f8f8f8;
+}
+
+
+body{
+  font-family: 'Segoe UI', sans-serif;
+  background: var(--white);
+  color: var(--black);
+}
+
+header{
+  position: sticky;
+  top:0;
+  background:white;
+  padding:1.2rem 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:0 2px 8px rgba(0,0,0,0.08);
+}
+nav ul{
+  display:flex;
+  gap:2rem;
+  list-style:none;
+}
+
+nav a{
+  text-decoration:none;
+  color:black;
+  font-weight:500;
+}
+
+
+nav a:hover{
+  color:var(--gold);
+}
+
+.hero{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  height:90vh;
+}
+
+.hero-left{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:5rem;
+  background:black;
+  color:white;
+}
+
+.hero-left h1{
+  font-size:3.5rem;
+  margin-bottom:1rem;
+}
+
+.btn{
+  background:var(--gold);
+  padding:12px 30px;
+  color:white;
+  text-decoration:none;
+  width:fit-content;
+  margin-top:1rem;
+  border-radius:5px;
+  transition:0.3s;
+}
+
+.btn:hover{
+  background:white;
+  color:black;
+}
+
+.hero-right img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+
+
+.collections{
+  padding:5rem 6%;
+  display:grid;
+  grid-template-columns: repeat(3,1fr);
+  gap:20px;
+}
+
+.collections img{
+  width:100%;
+  border-radius:12px;
+  transition:0.4s;
+}
+
+.collections img:hover{
+  transform:scale(1.05);
+}
+
+
+
+
+.products{
+  background:var(--light);
+  padding:5rem 6%;
+  display:grid;
+  grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+  gap:30px;
+}
+
+.card{
+  background:white;
+  padding:1rem;
+  border-radius:15px;
+  text-align:center;
+  box-shadow:0 10px 25px rgba(0,0,0,0.1);
+  transition:0.3s;
+}
+.card:hover{
+  transform:translateY(-10px);
+}
+
+footer{
+  background:black;
+  color:white;
+  text-align:center;
+  padding:2rem;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .hero{
+    grid-template-columns:1fr;
+  }
+
+  .collections{
+    grid-template-columns:1fr;
+  }
+}
+
+
+
+/* =========================
+   COLLECTIONS PAGE TITLE
+========================= */
+.title{
+  text-align:center;
+  margin:3rem 0 1.5rem;
+  font-size:2.2rem;
+  letter-spacing:1px;
+}
+
+
+/* =========================
+   FILTER BUTTONS
+========================= */
+.filters{
+  text-align:center;
+  margin-bottom:2.5rem;
+}
+
+/* hide radio buttons */
+.filters input{
+  display:none;
+}
+
+.filters label{
+  padding:8px 18px;
+  border:1px solid var(--gold);
+  border-radius:25px;
+  cursor:pointer;
+  margin:0 6px;
+  transition:0.3s;
+  font-size:14px;
+}
+
+.filters label:hover{
+  background:var(--gold);
+  color:white;
+}
+
+/* active button */
+#all:checked ~ .filters label[for="all"],
+#rings:checked ~ .filters label[for="rings"],
+#necklaces:checked ~ .filters label[for="necklaces"],
+#earrings:checked ~ .filters label[for="earrings"]{
+  background:var(--gold);
+  color:white;
+}
+
+
+/* =========================
+   PRODUCT CARDS IMPROVE
+========================= */
+.card img{
+  width:100%;
+  height:430px;
+  object-fit:cover;
+  border-radius:12px;
+}
+
+.card h3{
+  margin:10px 0 5px;
+}
+
+.card p{
+  color:var(--gold);
+  font-weight:600;
+}
+
+
+/* =========================
+   FILTER LOGIC (PURE CSS)
+========================= */
+#rings:checked ~ .products .card:not(.rings){
+  display:none;
+}
+
+#necklaces:checked ~ .products .card:not(.necklaces){
+  display:none;
+}
+
+#earrings:checked ~ .products .card:not(.earrings){
+  display:none;
+}
+
+#all:checked ~ .products .card{
+  display:block;
+}
+
+
+/* =========================
+   POPUP MODAL
+========================= */
+.popup{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+
+.popup:target{
+  display:flex;
+}
+
+.popup-content{
+  background:white;
+  padding:25px;
+  border-radius:14px;
+  width:340px;
+  text-align:center;
+  position:relative;
+  animation:popup 0.3s ease;
+}
+
+.popup-content img{
+  width:100%;
+  border-radius:10px;
+  margin-bottom:15px;
+}
+
+.close{
+  position:absolute;
+  top:10px;
+  right:15px;
+  text-decoration:none;
+  font-size:20px;
+  color:black;
+}
+
+/* small animation */
+@keyframes popup{
+  from{transform:scale(0.85);}
+  to{transform:scale(1);}
+}
+
+/*about page improvements */
+/* ================= ABOUT PAGE ================= */
+
+.about{
+  padding-top:4rem;
+}
+
+/* HERO */
+.about-hero{
+  text-align:center;
+  padding:6rem 2rem;
+  background:black;
+  color:white;
+}
+
+.about-hero h1{
+  font-size:3rem;
+  margin-bottom:1rem;
+}
+
+.about-hero p{
+  opacity:0.8;
+}
+
+
+/* STORY GRID */
+.story-grid{
+  padding:5rem 6%;
+  display:grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap:30px;
+}
+
+.story-grid article{
+  background: var(--light-gold);
+  padding:2rem;
+  border-radius:12px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.08);
+  transition:0.3s;
+}
+
+.story-grid article:hover{
+  transform:translateY(-6px);
+}
+
+.story-grid h3{
+  color:var(--gold);
+  margin-bottom:1rem;
+}
+
+
+/* CRAFT SECTION */
+.craft-grid{
+  background:var(--light);
+  padding:5rem 6%;
+  display:flex;
+  gap:30px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+.craft{
+  flex:1 1 250px;
+   background: linear-gradient(145deg, #fff9e6, #f2e2b0);
+  padding:2rem;
+  text-align:center;
+  border-radius:12px;
+}
+
+
+/* PROMISE STRIP */
+.promise{
+  text-align:center;
+  padding:4rem;
+  background:var(--gold);
+  color:white;
+}
+
+.promise h2{
+  margin-bottom:1rem;
+}
+
+
+/* FOUNDER NOTE */
+.founder{
+  padding:5rem 15%;
+  text-align:center;
+  font-style:italic;
+  line-height:1.7;
+}
+
+
+/* MOBILE */
+@media(max-width:768px){
+  .about-hero h1{
+    font-size:2rem;
+  }
+
+  .founder{
+    padding:3rem;
+  }
+}
+
+
+
+/* ================= CONTACT HERO ================= */
+
+.contact-hero{
+  background: linear-gradient(to right, #111, #222);
+  color:white;
+  text-align:center;
+  padding:4rem 2rem;
+}
+
+.contact-hero h1{
+  font-size:3rem;
+  margin-bottom:10px;
+}
+
+
+
+/* ================= CONTACT LAYOUT ================= */
+
+.contact-wrapper{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:40px;
+  padding:5rem 6%;
+  background: var(--light);
+}
+
+
+
+/* LEFT INFO */
+
+.contact-info{
+  background: linear-gradient(145deg,#fff9e6,#f2e2b0);
+  padding:2.5rem;
+  border-radius:15px;
+  box-shadow:0 10px 25px rgba(212,175,55,0.2);
+}
+
+.contact-info h2{
+  margin-bottom:1rem;
+}
+
+.info-box{
+  margin:1.5rem 0;
+  line-height:2;
+}
+
+.note{
+  font-size:14px;
+  color:#555;
+}
+
+
+
+/* RIGHT FORM */
+
+.contact-form{
+  background:white;
+  padding:2.5rem;
+  border-radius:15px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.08);
+
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+
+.contact-form input,
+.contact-form textarea{
+  padding:12px;
+  border-radius:8px;
+  border:1px solid #ddd;
+  font-size:14px;
+  outline:none;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus{
+  border-color: var(--gold);
+}
+
+
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+  .contact-wrapper{
+    grid-template-columns:1fr;
+  }
+}
